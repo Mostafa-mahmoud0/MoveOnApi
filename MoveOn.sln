@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36616.10 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MoveOn", "MoveOn\MoveOn.csproj", "{459DF9B5-C37C-480E-BFF7-B77C95F2505A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{459DF9B5-C37C-480E-BFF7-B77C95F2505A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{459DF9B5-C37C-480E-BFF7-B77C95F2505A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{459DF9B5-C37C-480E-BFF7-B77C95F2505A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{459DF9B5-C37C-480E-BFF7-B77C95F2505A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {76F4AB42-9710-4851-9662-7081CFDD905C}
+	EndGlobalSection
+EndGlobal

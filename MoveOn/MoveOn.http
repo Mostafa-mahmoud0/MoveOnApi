@@ -1,0 +1,6 @@
+@MoveOn_HostAddress = http://localhost:5178
+
+GET {{MoveOn_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
