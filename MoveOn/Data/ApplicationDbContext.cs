@@ -8,6 +8,7 @@ namespace MoveOn.Data
         {
         }
 
+        // DbSets
         public DbSet<BodyProfile> BodyProfiles { get; set; }
         public DbSet<WorkoutPlan> WorkoutPlans { get; set; }
         public DbSet<WorkoutDay> WorkoutDays { get; set; }
@@ -21,19 +22,19 @@ namespace MoveOn.Data
         public DbSet<ChatRequest> ChatRequests { get; set; }
         public DbSet<Chat> Chats { get; set; }
         public DbSet<Message> Messages { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
 
-            // ===================== Composite Keys =====================
+            // Composite Keys
             modelBuilder.Entity<WorkoutDayExercise>()
                 .HasKey(wde => new { wde.WorkoutDayId, wde.ExerciseId });
 
             modelBuilder.Entity<MealFood>()
                 .HasKey(mf => new { mf.MealId, mf.FoodId });
 
-            // ===================== User Relations =====================
-
+            // User Relations
             modelBuilder.Entity<User>()
                 .HasIndex(u => u.Email)
                 .IsUnique();
@@ -58,8 +59,7 @@ namespace MoveOn.Data
                 .WithMany(u => u.FoodScans)
                 .HasForeignKey(fs => fs.UserId);
 
-            // ===================== Workout Relations =====================
-
+            // Workout Relations
             modelBuilder.Entity<WorkoutDay>()
                 .HasOne(wd => wd.WorkoutPlan)
                 .WithMany(wp => wp.WorkoutDays)
@@ -75,8 +75,7 @@ namespace MoveOn.Data
                 .WithMany(e => e.WorkoutDayExercises)
                 .HasForeignKey(wde => wde.ExerciseId);
 
-            // ===================== Meal Relations =====================
-
+            // Meal Relations
             modelBuilder.Entity<Meal>()
                 .HasOne(m => m.MealPlan)
                 .WithMany(mp => mp.Meals)
@@ -92,23 +91,20 @@ namespace MoveOn.Data
                 .WithMany(f => f.MealFoods)
                 .HasForeignKey(mf => mf.FoodId);
 
-            // ===================== Chat Relations (FIXED) =====================
-
-            // Fix ChatRequest: Multiple cascade paths to User
+            // Chat Relations
             modelBuilder.Entity<ChatRequest>(entity =>
             {
                 entity.HasOne(cr => cr.Sender)
                     .WithMany()
                     .HasForeignKey(cr => cr.SenderId)
-                    .OnDelete(DeleteBehavior.Restrict); // Prevent Cycle
+                    .OnDelete(DeleteBehavior.Restrict);
 
                 entity.HasOne(cr => cr.Receiver)
                     .WithMany()
                     .HasForeignKey(cr => cr.ReceiverId)
-                    .OnDelete(DeleteBehavior.NoAction); // Prevent Cycle
+                    .OnDelete(DeleteBehavior.NoAction);
             });
 
-            // Fix Chat: Multiple paths to User
             modelBuilder.Entity<Chat>(entity =>
             {
                 entity.HasOne(c => c.User1)
@@ -126,13 +122,12 @@ namespace MoveOn.Data
                     .HasForeignKey<Chat>(c => c.ChatRequestId);
             });
 
-            // Fix Messages: Prevent cascade on Sender delete
             modelBuilder.Entity<Message>(entity =>
             {
                 entity.HasOne(m => m.Chat)
                     .WithMany(c => c.Messages)
                     .HasForeignKey(m => m.ChatId)
-                    .OnDelete(DeleteBehavior.Cascade); // Keeping cascade for the Chat itself
+                    .OnDelete(DeleteBehavior.Cascade);
 
                 entity.HasOne(m => m.Sender)
                     .WithMany()
